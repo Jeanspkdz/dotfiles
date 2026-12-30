@@ -1,32 +1,32 @@
 ---
 name: jkddocs
-description: Keep living project documentation in docs/, following the code and the decisions made. Use to init, adopt, sync or release project documentation.
-argument-hint: init | adopt | sync | release <version>
 disable-model-invocation: true
+description: Maintain living project documentation by lifecycle stage and iteration. Use when asked to initialize, adopt, synchronize or prepare release documentation.
 ---
 
 # Project docs
 
-Command: `$ARGUMENTS`
+Maintain a single evolving set of documents across increments. Use committed behavior and confirmed agreements from the invoking thread. Keep intended behavior distinct from implementation.
 
-Run the matching procedure. Read only that file, plus the catalog and conventions.
+## Workspace
 
-| Command | Procedure | Use |
-|---|---|---|
-| `init` | `references/init.md` | New project |
-| `adopt` | `references/adopt.md` | Project that already has code |
-| `sync` | `references/sync.md` | After a feature or a grilling session |
-| `release <version>` | `references/release.md` | A version is ready for users |
+The project owns the documents. The skill owns the reusable instructions and templates. Resolve docs/ from the Git root unless configured otherwise. On setup or custom paths consult [storage](references/state/storage.md). The manifest in that directory tracks paths, versions, answers and reviewed commits.
 
-Always read `references/catalog.md` and `references/doc-conventions.md` before writing.
-If the command is empty or unknown, show the table and stop.
+Run only on explicit user invocation. Preserve unrelated edits. Never stage, commit, tag, deploy, publish or change source code or AGENTS.md. Link existing relevant ADRs and glossary entries only. Silently skip absent records.
 
-## Rules for every command
-1. Show the plan (files to create or change) and wait for approval before writing.
-2. Write only under `docs/`, plus `GLOSSARY.md`. Never change source code. Never deploy or publish.
-3. Never invent facts. Mark guesses `(Inferred)` and put questions in `docs/03-analysis/open-questions.md`.
-4. Every essential document exists. Without information, it is a stub with `status: not-started` and a `Needs:` line.
-5. If the code and a documented decision disagree, ask which one is right.
-6. `docs/manifest.yml` holds sync state, the file list and the user's answers. Status and version live only in document headers.
-7. Read existing files first. Update them; never overwrite or duplicate them.
-8. Reuse `GLOSSARY.md` (or an existing `CONTEXT.md`) and `docs/adr/` from grill-with-docs.
+## Commands
+
+Follow one command. If unspecified, show init, adopt, sync and release VERSION and stop. Follow a link only when its condition applies. Stop when the current task is resolved.
+
+
+- For a new project open [init](references/commands/init.md).
+- For existing code without a manifest open [adopt](references/commands/adopt.md).
+- To update documentation open [sync](references/commands/sync.md).
+- For a specific delivery open [release VERSION](references/commands/release.md).
+
+## Writing
+
+Before editing Markdown read [conventions](references/writing/doc-conventions.md). For a new file or missing section select [one template](references/writing/templates.md). Resolve skill paths from this directory. Never scan all models to select one.
+
+
+After successful writes or a completed sync follow [completion](references/state/complete-run.md) once. Stop on failed prerequisites.
