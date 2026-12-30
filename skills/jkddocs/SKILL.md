@@ -1,5 +1,5 @@
 ---
-name: jpk-project-docs
+name: jkddocs
 description: Keep living project documentation in docs/, following the code and the decisions made. Use to init, adopt, sync or release project documentation.
 argument-hint: init | adopt | sync | release <version>
 disable-model-invocation: true

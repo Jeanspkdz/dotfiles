@@ -18,7 +18,7 @@ foreach ($folder in $folders.Keys) {
     $source=Join-Path $PSScriptRoot $folder
     foreach ($file in Get-ChildItem $source -Recurse -File) {
         $target=Join-Path $folders[$folder] ([IO.Path]::GetRelativePath($source,$file.FullName))
-        if ($PSCmdlet.ShouldProcess($target,'Instalar')) {
+        if ($PSCmdlet.ShouldProcess($target,'Install')) {
             $null=New-Item -ItemType Directory -Force (Split-Path $target)
             if (Test-Path -LiteralPath $target) {
                 Copy-Item -LiteralPath $target -Destination "$target.bak.$([guid]::NewGuid())"
