@@ -1,36 +1,86 @@
-# Windows dotfiles
+# dotfiles
 
-Install PowerShell 7, Oh My Posh, fnm, Herdr with T3 modules, Warp and Codex. Install FiraCode Nerd Font and Cascadia Code PL, then close Herdr and Warp.
+Personal dotfiles for Windows.
+
+## Contents
+
+| Program | Description |
+| --- | --- |
+| [herdr](#herdr) | T3 workspace layout, keyboard shortcuts and appearance |
+| [Warp](#warp) | Terminal theme, tabs, input position and typography |
+| [Oh My Posh](#oh-my-posh) | Catppuccin Frappé prompt |
+| [PowerShell](#powershell) | PowerShell 7 profile with Oh My Posh and fnm |
+| [Codex](#codex) | Personal skills for project documentation and Anki vocabulary |
+
+## Install
+
+Install the [prerequisites](#prerequisites) for the programs you use. Close herdr and Warp, then run these commands in PowerShell 7.
 
 ```powershell
 git clone https://github.com/Jeanspkdz/dotfiles.git
 cd dotfiles
-./install.ps1 -WhatIf
-./install.ps1
+.\install.ps1 -WhatIf
+.\install.ps1
 ```
 
-Run these commands in PowerShell 7. The installer saves a backup beside each existing file with a unique .bak suffix before replacing it. Open a new terminal after installation.
+Review the preview before running the last command. The [installer](install.ps1) copies all configurations and saves each existing destination file beside the original with a unique `.bak.<id>` suffix. Open a new terminal to load the profile.
 
-## Applications
-
-- Herdr includes keyboard shortcuts, appearance settings and the T3 layout. Keep project paths out of shared.json.
-- PowerShell loads the Catppuccin Frappé prompt and switches Node versions through fnm.
-- Warp uses Koi, vertical tabs, 125% zoom and Cascadia Code PL.
-
-## Personal skills
-
-The installer copies both skills into ~/.agents/skills. Older copies under other names stay in place.
-
-- Use `$jkddocs init` to start project documentation or `$jkddocs adopt` to organize existing docs.
-- Use `$jkdankivocab` to review English vocabulary and Spanish meanings before exporting cards to Anki.
-
-For Word documents, install the Documents plugin in Codex. To keep a separate local copy after installation, run this once.
+To share edits, copy the updated files into the repository, review `git diff`, commit and push. On another computer, run these commands from the repository root.
 
 ```powershell
-$skill = Get-ChildItem ~/.codex/plugins/cache/openai-primary-runtime/documents/*/skills/documents -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if ($skill) { Copy-Item $skill.FullName ~/.agents/skills/documents -Recurse -ErrorAction Stop }
+git pull --ff-only
+.\install.ps1
 ```
 
-## Sync across computers
+## herdr
 
-Copy edited settings into the repository, review git diff, then commit and push. On another computer, run git pull --ff-only and rerun ./install.ps1.
+The [T3 layout](herdr/layouts/herdr-t3.json) opens with the Files and Changes panels and a 202-pixel sidebar. The terminal uses FiraCode Nerd Font at 110% zoom with ligatures disabled.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+Shift+T | Open a tab |
+| Ctrl+Tab | Switch to the next tab |
+| Ctrl+Shift+Tab | Switch to the previous tab |
+| Alt+H | Move to the pane on the left |
+
+See [all shortcuts](herdr/keys.json). When updating [shared.json](herdr/shared.json), copy only the interface preferences listed there. The local file can also contain private project paths.
+
+## Warp
+
+[Warp settings](warp/settings.toml) use the Koi theme, vertical tabs, 125% zoom and a bottom-pinned input. Cascadia Code PL is set to 13 for terminal text and 14 for notebooks.
+
+## Oh My Posh
+
+The [Catppuccin Frappé theme](oh-my-posh/catppuccin_frappe.omp.json) installs in `$HOME\oh-my-posh`. The PowerShell profile loads it when a session starts.
+
+## PowerShell
+
+The [PowerShell 7 profile](shell/Microsoft.PowerShell_profile.ps1) initializes Oh My Posh and enables automatic Node.js version switching with `fnm env --use-on-cd`. The installer uses the Windows Documents folder, including when redirected to OneDrive.
+
+## Codex
+
+Personal skills use the `jkd` prefix and install in `~/.agents/skills`. The installer keeps older copies under their original names.
+
+| Skill | What it does |
+| --- | --- |
+| [jkddocs](skills/jkddocs/SKILL.md) | Starts project documentation with `$jkddocs init`, adopts existing docs with `adopt`, updates them with `sync` and prepares release notes with `release <version>`. |
+| [jkdankivocab](skills/jkdankivocab/SKILL.md) | Collects English vocabulary from a conversation, reviews Spanish meanings with you and exports an Anki CSV after approval. |
+
+For Word documents, install the Documents plugin in Codex. To keep a separate local copy of its skill, run this once after installation.
+
+```powershell
+$skill = Get-ChildItem ~/.codex/plugins/cache/openai-primary-runtime/documents/*/skills/documents -Directory |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1
+if ($skill) {
+    Copy-Item $skill.FullName ~/.agents/skills/documents -Recurse -ErrorAction Stop
+}
+```
+
+## Prerequisites
+
+- Git and PowerShell 7 for installation
+- herdr with T3 modules and FiraCode Nerd Font for the workspace
+- Warp and Cascadia Code PL for the terminal
+- Oh My Posh and fnm on PATH for the PowerShell profile
+- Codex for the personal skills and Anki to import the vocabulary CSV
