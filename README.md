@@ -14,7 +14,7 @@ El instalador reemplaza los archivos de destino y guarda cada versión anterior 
 - Herdr incluye atajos, fuente y distribución T3. shared.json solo contiene preferencias visuales para evitar publicar rutas de proyectos.
 - PowerShell activa Catppuccin Frappé y fnm.
 - Warp incluye Koi, pestañas verticales, zoom y tipografía.
-- Anki se instala en ~/.agents/skills/generate-anki-vocabulary.
+- Las skills se instalan en ~/.agents/skills. Usa `$jpk-anki-vocabulary` para vocabulario y `$jpk-project-docs init` para iniciar la documentación de un proyecto. Para documentación existente usa `$jpk-project-docs adopt`.
 - Para documentos Word, instala el plugin Documents desde Codex. Para conservar una copia local de la skill instalada puedes ejecutar desde PowerShell 7
 
 ```powershell
