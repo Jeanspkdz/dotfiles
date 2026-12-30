@@ -1,0 +1,4 @@
+*.bak.*
+.env*
+*.db
+herdr/data/

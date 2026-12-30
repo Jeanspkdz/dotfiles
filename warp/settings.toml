@@ -1,0 +1,19 @@
+[appearance]
+
+[appearance.themes]
+system_theme = false
+theme = "koi"
+
+[appearance.vertical_tabs]
+enabled = true
+
+[appearance.window]
+zoom_level = 125
+
+[appearance.input]
+input_mode = "pinned_to_bottom"
+
+[appearance.text]
+font_name = "Cascadia Code PL"
+font_size = 13.0
+notebook_font_size = 14.0

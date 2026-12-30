@@ -1,0 +1,11 @@
+{
+  "workspace.panels": [
+    "files",
+    "changes"
+  ],
+  "sidebar.width": 202,
+  "islands.opacity": 0.4,
+  "layout": "herdr-t3",
+  "islands.mainOpacity": 0.4,
+  "sidebar.collapsed": false
+}
