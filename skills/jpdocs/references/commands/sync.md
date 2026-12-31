@@ -1,6 +1,6 @@
 # sync
 
-Read manifest.yml unless adopting. Stop if missing and suggest init or adopt. Only when there are commits to inspect, pin HEAD once and use [compare committed changes](../sync/compare-committed-changes.md) for committed changes. Always check confirmed agreements in the invoking thread even without new commits. Ignore speculation, discarded alternatives and uncommitted implementation. Document agreed intent separately from verified behavior. Resolve contradictions with the user.
+Unless adopting, read manifest.yml. Use documents keys as the sole managed inventory. Verify paths on disk before proposing creation. For legacy files lists reconcile existing paths with documents before selection. Preserve uncertain mappings as pending. Stop if missing and suggest init or adopt. Only when there are commits to inspect, pin HEAD once and use [compare committed changes](../sync/compare-committed-changes.md) for committed changes. Always check confirmed agreements in the invoking thread even without new commits. Ignore speculation, discarded alternatives and uncommitted implementation. Document agreed intent separately from verified behavior. Resolve contradictions with the user.
 
 ### Scope
 A planning and requirements interview covers only II/1 and II/2. If implementation commits are pending alongside it ask whether to include them. Keep excluded commits pending and retain the previous checkpoint.
