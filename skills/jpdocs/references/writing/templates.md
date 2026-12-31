@@ -16,7 +16,7 @@ Use the canonical catalog target even when the project uses a different filename
 | Version-specific release notes | [release-notes.md](../../assets/templates/07-deployment/release-notes.md) |
 | Periodic status report | [status-report.md](../../assets/templates/08-review/status-report.md) |
 
-Use shared/ only when explicitly requested. If a specific template is missing, report the target and expected template path. Do not silently substitute a generic file.
+If a specific template is missing, report the target and expected template path. Do not silently substitute a generic file.
 
 ## Render and check
 
