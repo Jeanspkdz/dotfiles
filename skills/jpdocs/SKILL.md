@@ -10,7 +10,9 @@ Maintain a single evolving set of documents across increments. Use committed beh
 
 ## Workspace
 
-Store project documentation in **`docs/` at the Git repository root**, even when invoked from a subdirectory. During setup or when a custom location is configured, follow [storage](references/state/storage.md).
+Identify the Git repository root even when invoked from a subdirectory. Default to **`docs/` at the Git root**. Resolve any `docs_root` in the root's `.project-docs.yml` before checking for the manifest.
+
+During init or adopt ask once where to store documentation. Save only a custom location in that config, preferably relative to the Git root. Check access and path safety including symlinks. If unavailable, ask before proceeding. Keep managed documents and the manifest together. Link external equivalents in place.
 
 Resolve skill references and templates relative to the skill folder. Keep project documents in the selected documentation folder.
 
@@ -27,6 +29,13 @@ Choose one command. If none is specified, show the choices below and wait.
 
 ## Every run
 
-1. **Prepare.** Read [writing conventions](references/writing/doc-conventions.md) and the [manifest format](references/state/manifest-format.md) before starting the selected command.
-2. **Write.** Update existing sections in place. When creating a document or adding a missing section, use the [template lookup guide](references/writing/templates.md) to open only the matching template.
-3. **Finish.** After successful writes or a successful run with no changes, the command invoked by the user runs [completion](references/state/complete-run.md) exactly once. If a prerequisite fails, stop and report what is missing.
+1. **Prepare.** Read only the conventions through Versioning in [the writing guide](references/writing-guide.md) and the [manifest format](references/manifest-format.md) before starting the selected command.
+2. **Write.** Protect pre-existing local edits and concurrent writes by checking fingerprints before replacing targets. Skip conflicts, report and retain pending work. Update existing sections in place. When creating a document or adding a missing section, use the [template lookup guide](references/writing-guide.md#choose-one-template) to open only the matching template.
+3. **Finish.** Only the user-invoked command follows [Finish](#finish) once after writing or a successful no-op. If a prerequisite fails, stop and report what is missing.
+
+## Finish
+
+1. Verify links, unique ID definitions, template references, versions and native schemas.
+2. Maintain documents by relative path per [manifest format](references/manifest-format.md). Preserve unknown fields. Keep processed fingerprints for idempotent retries. Save manifest.yml last only on change.
+3. After successful reconciliation set only checkpoints[current branch] to the full pinned commit ID. Preserve other branches. On incomplete work report gaps in chat and retain the previous commit so the next sync can retry. Skip advancement for thread-only runs. Do not record skipped document choices.
+4. Return created, changed, pending and unchanged counts, reviewed commit and complete linked inventory grouped by stage and phase from metadata, including versions and missing inputs. Show additional options only on request. Never stage or commit.
