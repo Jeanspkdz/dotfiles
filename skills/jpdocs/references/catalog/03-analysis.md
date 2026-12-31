@@ -25,4 +25,6 @@ When a requirement changes, identify the affected actor, rule or transition. For
 
 ## Existing evidence - link only when available
 
-- **Domain Glossary** - `03-analysis/domain-glossary.md`
+## Existing references only
+
+Link relevant existing Domain Glossary when available. Skip absent records.

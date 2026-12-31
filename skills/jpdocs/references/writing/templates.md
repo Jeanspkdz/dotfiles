@@ -1,22 +1,24 @@
 # Choose one template
 
-## When to open a template
+## Edit or create
 
-- Existing complete section: edit in place and stop here.
-- New document or missing section: resolve the target below.
-- Generated API contract: leave it to the project tooling and stop.
+- Editing an existing section? Apply the change in place and continue the command without opening a template.
+- Creating a document or adding a section? Look up just that document below. For a section, use only its corresponding headings and prompts.
+- Existing ADRs and glossary entries are links only. Skip absent records.
 
-## Resolve the path
+## Find the template
 
-Use the canonical catalog target even when the project uses a different filename. Under the skill root, open only `assets/templates/AREA/KEY.md`. AREA is the first folder under the documentation root. KEY is the filename without its extension.
+Use the catalog path to choose the template. Keep the project's existing document location when it has an alias. Paths in the left column are relative to the project documentation folder. Template links point inside this skill.
 
-| Catalog target | Template |
+For ordinary documents take the first folder and the final filename, dropping intermediate folders. Open assets/templates/FOLDER/FILENAME. The last two rows are exceptions: use the fixed template name while substituting the actual version or reporting period in the output path.
+
+| Document path (illustrative version and period) | Skill template |
 |---|---|
-| 03-analysis/requirements/srs.md | [srs.md](../../assets/templates/03-analysis/srs.md) |
-| Version-specific release notes | [release-notes.md](../../assets/templates/07-deployment/release-notes.md) |
-| Periodic status report | [status-report.md](../../assets/templates/08-review/status-report.md) |
+| `03-analysis/requirements/srs.md` | [srs.md](../../assets/templates/03-analysis/srs.md) |
+| `07-deployment/release-notes/1.0.0.md` | [release-notes.md](../../assets/templates/07-deployment/release-notes.md) |
+| `08-review/status-reports/2026-01.md` | [status-report.md](../../assets/templates/08-review/status-report.md) |
 
-If a specific template is missing, report the target and expected template path. Do not silently substitute a generic file.
+If the expected template is unavailable, flag a broken skill installation or catalog mapping. Report both paths and leave that document untouched.
 
 ## Render and check
 

@@ -9,7 +9,7 @@
 
 ## Existing evidence - link only when available
 
-- **Architecture Decision Records (ADRs)** - `04-design/adr/0001-short-title.md`
+
 
 ## Conditional - ask only when the condition applies
 
@@ -21,3 +21,7 @@
 - **Component Diagram** - `04-design/architecture/component-diagram.md`
 - **Deployment Diagram** - `04-design/architecture/deployment-diagram.md`
 - **Quality Attribute Scenarios** - `04-design/architecture/quality-attribute-scenarios.md`
+
+## Existing references only
+
+Link relevant existing Architecture Decision Records (ADRs) when available. Skip absent records.
