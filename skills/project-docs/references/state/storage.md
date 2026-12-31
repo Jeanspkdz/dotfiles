@@ -1,2 +1,0 @@
-# Location
-Use git rev-parse --show-toplevel even from nested directories. During init/adopt ask once where to store documentation, offering docs/ at the Git root by default. For an alternative only, save docs_root in .project-docs.yml at Git root, preferably relative. Resolve before checking manifest.yml. Verify access and safe paths including symlinks. If unavailable ask before proceeding. Never silently create another copy. Keep manifest and all managed documents in the selected directory. Link external equivalents in place.

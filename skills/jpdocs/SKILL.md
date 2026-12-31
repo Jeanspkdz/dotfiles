@@ -1,5 +1,5 @@
 ---
-name: jkddocs
+name: jpdocs
 disable-model-invocation: true
 description: Maintain living project documentation by lifecycle stage and iteration. Use when asked to initialize, adopt, synchronize or prepare release documentation.
 ---

@@ -59,11 +59,11 @@ The [PowerShell 7 profile](shell/Microsoft.PowerShell_profile.ps1) initializes O
 
 ## Codex
 
-Personal skills use the `jkd` prefix and install in `~/.agents/skills`. The installer keeps older copies under their original names.
+Run ./install.ps1 -SkillsOnly to link personal skills globally for Codex and Claude Code. Git pull updates linked skills. Existing independent folders are preserved.
 
 | Skill | What it does |
 | --- | --- |
-| [jkddocs](skills/jkddocs/SKILL.md) | Starts project documentation with `$jkddocs init`, adopts existing docs with `adopt`, updates them with `sync` and prepares release notes with `release <version>`. |
+| [jpdocs](skills/jpdocs/SKILL.md) | Starts project documentation with `$jpdocs init`, adopts existing docs with `adopt`, updates them with `sync` and prepares release notes with `release <version>`. |
 | [jkdankivocab](skills/jkdankivocab/SKILL.md) | Collects English vocabulary from a conversation, reviews Spanish meanings with you and exports an Anki CSV after approval. |
 
 For Word documents, install the Documents plugin in Codex. To keep a separate local copy of its skill, run this once after installation.

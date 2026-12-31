@@ -1,6 +1,0 @@
-# Complete the run
-
-Protect pre-existing local edits and concurrent writes by checking fingerprints before replacing targets. Skip conflicts, report and retain pending work. Verify links, unique ID definitions, template references, versions and native schemas.
-Merge paths, activity, answers and historical releases preserving unknown keys. Store per document ID, path, content hash excluding generated date/version, related source paths and blob IDs plus native metadata where required. No thematic index. Save manifest.yml last only on change.
-After complete successful reconciliation save pinned commit and tree (git rev-parse H^{tree} with H substituted), path/blob inventory and branch key in checkpoints; mirror last_synced_commit. Preserve other branches. Do not advance on partial, deferred, failed or thread-only work. Retain processed fingerprints to prevent repeat bumps. Ignore documentation-only agent commits when no substantive evidence changed.
-Return created, changed, pending and unchanged counts, reviewed commit and complete linked inventory grouped by stage and phase from metadata, including versions and missing inputs. Offer recommended and conditional selections and full catalog on request. Never stage or commit.

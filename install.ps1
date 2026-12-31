@@ -1,5 +1,5 @@
 [CmdletBinding(SupportsShouldProcess)]
-param([string]$Root=$HOME)
+param([string]$Root=$HOME, [switch]$SkillsOnly)
 $ErrorActionPreference='Stop'
 $docs=[Environment]::GetFolderPath('MyDocuments')
 $local=$env:LOCALAPPDATA
@@ -7,9 +7,30 @@ if ($Root -ne $HOME) {
     $docs="$Root/Documents"
     $local="$Root/AppData/Local"
 }
+foreach ($skill in Get-ChildItem "$PSScriptRoot/skills" -Directory) {
+    if (!(Test-Path "$($skill.FullName)/SKILL.md")) { continue }
+    foreach ($base in '.agents/skills','.claude/skills') {
+        $parent = Join-Path $Root $base
+        $link = Join-Path $parent $skill.Name
+        $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+        if ($existing) {
+            if ($existing.Target -ne $skill.FullName) { Write-Warning "Existing path preserved: $link" }
+            continue
+        }
+        if ($PSCmdlet.ShouldProcess($link,'Link personal skill')) {
+            [IO.Directory]::CreateDirectory($parent) | Out-Null
+            try { New-Item -ItemType SymbolicLink -Path $link -Target $skill.FullName -ErrorAction Stop | Out-Null }
+            catch {
+                if (!$IsWindows) { throw }
+                New-Item -ItemType Junction -Path $link -Target $skill.FullName | Out-Null
+            }
+        }
+    }
+}
+if ($SkillsOnly) { return }
 $folders=@{
     herdr="$Root/.config/herdr-app"
-    skills="$Root/.agents/skills"
+
     'oh-my-posh'="$Root/oh-my-posh"
     warp="$local/warp/Warp/config"
     shell="$docs/PowerShell"
