@@ -1,0 +1,5 @@
+interface:
+  display_name: "jpdankivocab"
+  short_description: "Create Anki vocabulary cards from a conversation"
+policy:
+  allow_implicit_invocation: false
