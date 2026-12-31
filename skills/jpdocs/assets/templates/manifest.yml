@@ -1,8 +1,2 @@
-last_synced_commit: ""
-releases: []       # version, commit, document versions
-active_stages: []  # I, II, III, IV
-active_phases: []  # iterative phases 1 through 7 only
-checkpoints: {} # branch -> commit, tree, blob inventory
-pending: []
-confirmed_scopes: {}
-documents: {} # path -> ID, fingerprint, source paths, native metadata
+checkpoints: {} # branch -> last fully reviewed commit
+documents: {}   # managed path -> document metadata
