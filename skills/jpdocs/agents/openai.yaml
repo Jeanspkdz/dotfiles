@@ -1,5 +1,5 @@
 interface:
-  display_name: "Project Docs"
+  display_name: "jpdocs"
   short_description: "Maintain documentation from agreements and committed changes"
 policy:
   allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 ---
-name: jkdankivocab
+name: jpdankivocab
 description: Extract English vocabulary from the current conversation, review Spanish meanings with the user, then create an Anki Basic (and reversed card) CSV after explicit approval. Use when the user asks to make vocabulary cards from a conversation.
 disable-model-invocation: true
 ---
