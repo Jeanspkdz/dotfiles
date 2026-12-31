@@ -1,7 +1,7 @@
 ---
 name: jpdocs
 disable-model-invocation: true
-description: Maintain living project documentation by lifecycle stage and iteration. Use when asked to initialize, adopt, synchronize or prepare release documentation.
+description: Maintain project documentation from confirmed agreements and committed changes.
 ---
 
 # Project docs
@@ -12,7 +12,7 @@ Maintain a single evolving set of documents across increments. Use committed beh
 
 The project owns the documents. The skill owns the reusable instructions and templates. Resolve docs/ from the Git root unless configured otherwise. On setup or custom paths consult [storage](references/state/storage.md). The manifest in that directory tracks paths, versions and reviewed commits.
 
-Run only on explicit user invocation. Preserve unrelated edits. Never stage, commit, tag, deploy, publish or change source code or AGENTS.md. Link existing relevant ADRs and glossary entries only. Silently skip absent records.
+Preserve unrelated edits. Never stage, commit, tag, deploy, publish or change source code or AGENTS.md. Link existing relevant ADRs and glossary entries only. Silently skip absent records.
 
 ## Commands
 
@@ -29,4 +29,4 @@ Follow one command. If unspecified, show init, adopt, sync and release VERSION a
 Before editing Markdown read [conventions](references/writing/doc-conventions.md). For a new file or missing section select [one template](references/writing/templates.md). Resolve skill paths from this directory. Never scan all models to select one.
 
 
-After successful writes or a completed sync follow [completion](references/state/complete-run.md) once. Stop on failed prerequisites.
+Only the top-level command runs completion. After its writes or a successful no-op follow [completion](references/state/complete-run.md) once. Stop on failed prerequisites.

@@ -8,7 +8,10 @@ Infer active_stages I-IV from evidence. Only stage II contributes active_phases 
 
 ### Select before reading
 
-Offer applicable essentials first and wait for selection. Ask before creating recommended documents. For conditional documents first verify the stated trigger. Link external evidence only.
+Collect candidates before selection. Link external evidence only.
 
-For each active area compare [essential paths](../sync/find-missing-essentials.md) with actual filenames under the selected documentation root, even without new commits. Check aliases before proposing a missing file. Use the manifest for tracking changes only. Ignore legacy manifest.answers and preserve it untouched. Never infer a refusal from absence. For a known target, search references/catalog/ for its exact relative path and read only the matching item and its priority heading. For unknown change types follow the [map](../catalog.md) only for matching evidence. Stop at the affected entries. Use source paths and stable IDs to revisit affected earlier sections. Read only relevant sections. Keep existing equivalents and update affected managed files.
-For new or missing targets follow [document selection](../sync/select-documents.md) before creation. For selected files with missing facts consult [missing inputs](../state/missing-inputs.md). During release return the selected plan before edits. Otherwise update managed files and follow [completion](../state/complete-run.md).
+For each active area compare [essential paths](../sync/find-missing-essentials.md) with actual filenames under the selected documentation root, even without new commits. Check aliases before proposing a missing file. Use the manifest for tracking changes only. Ignore legacy manifest.answers and preserve it untouched. Never infer a refusal from absence. For a known target, find its exact relative path in references/catalog/ and read the matching item and nearest preceding level-two heading for priority and timing. For unknown change types follow the [map](../catalog.md) only for matching evidence. Limit lookup to affected entries, then continue. Use source paths and stable IDs to revisit affected earlier sections. Read only relevant sections. Keep existing equivalents and plan edits to affected managed files.
+
+### Select once
+
+Combine caller candidates and discovered files by canonical path. For new or missing targets follow [document selection](../sync/select-documents.md) before creation. For selected files with missing facts consult [missing inputs](../state/missing-inputs.md). During adoption or release return the plan even if empty. The caller owns writes and completion. For standalone sync apply selected creations and affected managed edits. On cancellation stop without writes.
