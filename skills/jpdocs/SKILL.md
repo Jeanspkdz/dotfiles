@@ -10,25 +10,23 @@ Maintain a single evolving set of documents across increments. Use committed beh
 
 ## Workspace
 
-Before reading or writing project state follow the [manifest contract](references/state/manifest-format.md).
+Store project documentation in **`docs/` at the Git repository root**, even when invoked from a subdirectory. During setup or when a custom location is configured, follow [storage](references/state/storage.md).
 
-The project owns the documents. The skill owns the reusable instructions and templates. Resolve docs/ from the Git root unless configured otherwise. On setup or custom paths consult [storage](references/state/storage.md). The manifest in that directory tracks paths, versions and reviewed commits.
+Resolve skill references and templates relative to the skill folder. Keep project documents in the selected documentation folder.
 
-Preserve unrelated edits. Never stage, commit, tag, deploy, publish or change source code or AGENTS.md. Link existing relevant ADRs and glossary entries only. Silently skip absent records.
+Preserve unrelated edits. Never stage, commit, tag, deploy, publish or change source code or AGENTS.md. Link relevant existing ADRs and glossary entries. Skip absent records.
 
 ## Commands
 
-Follow one command. If unspecified, show init, adopt, sync and release VERSION and stop. Follow a link only when its condition applies. Stop when the current task is resolved.
-
+Choose one command. If none is specified, show the choices below and wait.
 
 - For a new project open [init](references/commands/init.md).
 - For existing code without a manifest open [adopt](references/commands/adopt.md).
 - To update documentation open [sync](references/commands/sync.md).
 - For a specific delivery open [release VERSION](references/commands/release.md).
 
-## Writing
+## Every run
 
-Before editing Markdown read [conventions](references/writing/doc-conventions.md). For a new file or missing section select [one template](references/writing/templates.md). Resolve skill paths from this directory. Never scan all models to select one.
-
-
-Only the top-level command runs completion. After its writes or a successful no-op follow [completion](references/state/complete-run.md) once. Stop on failed prerequisites.
+1. **Prepare.** Read [writing conventions](references/writing/doc-conventions.md) and the [manifest format](references/state/manifest-format.md) before starting the selected command.
+2. **Write.** Update existing sections in place. When creating a document or adding a missing section, use the [template lookup guide](references/writing/templates.md) to open only the matching template.
+3. **Finish.** After successful writes or a successful run with no changes, the command invoked by the user runs [completion](references/state/complete-run.md) exactly once. If a prerequisite fails, stop and report what is missing.
