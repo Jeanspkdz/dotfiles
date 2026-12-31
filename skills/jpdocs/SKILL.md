@@ -10,6 +10,8 @@ Maintain a single evolving set of documents across increments. Use committed beh
 
 ## Workspace
 
+Before reading or writing project state follow the [manifest contract](references/state/manifest-format.md).
+
 The project owns the documents. The skill owns the reusable instructions and templates. Resolve docs/ from the Git root unless configured otherwise. On setup or custom paths consult [storage](references/state/storage.md). The manifest in that directory tracks paths, versions and reviewed commits.
 
 Preserve unrelated edits. Never stage, commit, tag, deploy, publish or change source code or AGENTS.md. Link existing relevant ADRs and glossary entries only. Silently skip absent records.
