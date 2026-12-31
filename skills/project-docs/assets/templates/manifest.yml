@@ -1,0 +1,10 @@
+last_synced_commit: ""
+files: []          # paths managed by the skill
+answers: {}        # e.g. deployment: later
+releases: []       # version, commit, document versions
+active_stages: []  # I, II, III, IV
+active_phases: []  # iterative phases 1 through 7 only
+checkpoints: {} # branch -> commit, tree, blob inventory
+pending: []
+confirmed_scopes: {}
+documents: {} # path -> ID, fingerprint, source paths, native metadata
